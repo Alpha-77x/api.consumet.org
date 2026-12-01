@@ -1,4 +1,4 @@
-FROM node:20 as builder
+FROM node:20 AS builder
 
 LABEL version="1.0.0"
 LABEL description="Consumet API (fastify) Docker Image"
@@ -51,7 +51,7 @@ EXPOSE 3000
 # healthcheck with curl, but not recommended
 # HEALTHCHECK CMD curl --fail http://localhost:3000/health || exit 1
 # healthcheck by calling the additional script exposed by the plugin
-HEALTHCHECK --interval=30s --timeout=10s --start-period=5s CMD npm run healthcheck-manual
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
 
 # ENTRYPOINT [ "node" ]
 CMD [ "npm", "start" ]
