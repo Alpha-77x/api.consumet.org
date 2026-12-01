@@ -175,7 +175,11 @@ const routes = async (fastify: FastifyInstance, options: RegisterOptions) => {
 
       const anilist = generateAnilistMeta(provider);
 
-      const res = await anilist.fetchRecentEpisodes(provider, page, perPage);
+      fastify.get('/recent-episodes', async (_, reply) => {
+  return reply.status(503).send({
+    message: 'Recent episodes temporarily unavailable',
+  });
+});
 
       reply.status(200).send(res);
     },
