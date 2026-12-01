@@ -12,7 +12,7 @@ import movies from './routes/movies';
 import meta from './routes/meta';
 //import news from './routes/news';
 import chalk from 'chalk';
-import Utils from './utils';
+// import Utils from './utils';
 
 export const redis =
   process.env.REDIS_HOST &&
@@ -139,7 +139,7 @@ export const tmdbApi = process.env.TMDB_KEY && process.env.TMDB_KEY;
   await fastify.register(meta, { prefix: '/meta' });
  // await fastify.register(news, { prefix: '/news' });
 
-  await fastify.register(Utils, { prefix: '/utils' });
+  //await fastify.register(Utils, { prefix: '/utils' });
 
   try {
     fastify.get('/', (_, rp) => {
