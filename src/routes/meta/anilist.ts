@@ -7,8 +7,6 @@ import { StreamingServers } from '@consumet/extensions/dist/models';
 
 import cache from '../../utils/cache';
 import { redis } from '../../main';
-import Zoro from '@consumet/extensions/dist/providers/anime/zoro';
-
 const routes = async (fastify: FastifyInstance, options: RegisterOptions) => {
   fastify.get('/', (_, rp) => {
     rp.status(200).send({
@@ -398,10 +396,7 @@ const generateAnilistMeta = (provider: string | undefined = undefined): Anilist 
       url: process.env.PROXY as string | string[],
     });
   } else {
-    // default provider is Zoro
-    return new Anilist(new Zoro(), {
-      url: process.env.PROXY as string | string[],
-    });
+   return new META.Anilist();
   }
 };
 
