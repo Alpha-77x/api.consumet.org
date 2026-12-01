@@ -3,7 +3,7 @@ import Redis from 'ioredis';
 import Fastify from 'fastify';
 import FastifyCors from '@fastify/cors';
 import fs from 'fs';
-
+import anime from './routes/anime';
 // import books from './routes/books';
 import manga from './routes/manga';
 // import comics from './routes/comics';
