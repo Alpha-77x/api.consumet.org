@@ -166,24 +166,11 @@ const routes = async (fastify: FastifyInstance, options: RegisterOptions) => {
     reply.status(200).send(res);
   });
 
-  fastify.get(
-    '/recent-episodes',
-    async (request: FastifyRequest, reply: FastifyReply) => {
-      const provider = (request.query as { provider: 'zoro' }).provider;
-      const page = (request.query as { page: number }).page;
-      const perPage = (request.query as { perPage: number }).perPage;
-
-      const anilist = generateAnilistMeta(provider);
-
-      fastify.get('/recent-episodes', async (_, reply) => {
+  fastify.get('/recent-episodes', async (_, reply) => {
   return reply.status(503).send({
     message: 'Recent episodes temporarily unavailable',
   });
 });
-
-      reply.status(200).send(res);
-    },
-  ),
     fastify.get('/random-anime', async (request: FastifyRequest, reply: FastifyReply) => {
       const anilist = generateAnilistMeta();
 
