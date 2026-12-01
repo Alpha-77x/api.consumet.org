@@ -32,7 +32,8 @@ ENV NPM_CONFIG_LOGLEVEL=warn
 COPY --chown=nodejs:nodejs package*.json ./
 
 # install dependencies here, for better reuse of layers
-RUN npm install && npm update && npm cache clean --force
+RUN git config --global url."https://github.com/".insteadOf "ssh://git@github.com/" \
+    && npm install --legacy-peer-deps && npm cache clean --force
 
 # copy all sources in the container (exclusions in .dockerignore file)
 COPY --chown=nodejs:nodejs . .
