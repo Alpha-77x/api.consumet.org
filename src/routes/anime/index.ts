@@ -6,11 +6,11 @@ import animepahe from './animepahe';
  //import zoro from './zoro';
  //import nineanime from './9anime';
 import animefox from './animefox';
-import anify from './anify';
+//import anify from './anify';
  //import crunchyroll from './crunchyroll';
 import bilibili from './bilibili';
  //import marin from './marin';
- //import anix from './anix';
+ import anix from './anix';
 import animekai from './animekai';
 
 const routes = async (fastify: FastifyInstance, options: RegisterOptions) => {
@@ -19,11 +19,11 @@ const routes = async (fastify: FastifyInstance, options: RegisterOptions) => {
   // await fastify.register(zoro, { prefix: '/zoro' });
   // await fastify.register(nineanime, { prefix: '/9anime' });
   await fastify.register(animefox, { prefix: '/animefox' });
-  await fastify.register(anify, { prefix: '/anify' });
+  //await fastify.register(anify, { prefix: '/anify' });
    //await fastify.register(crunchyroll, { prefix: '/crunchyroll' });
   await fastify.register(bilibili, { prefix: '/bilibili' });
    //await fastify.register(marin, { prefix: '/marin' });
-   //await fastify.register(anix, { prefix: '/anix' });
+   await fastify.register(anix, { prefix: '/anix' });
   await fastify.register(animekai, { prefix: '/animekai' });
 
   fastify.get('/', async (request: any, reply: any) => {
